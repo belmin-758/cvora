@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17345f">
+<title>CVora – Lebenslauf einfach erstellen</title>
+<meta name="description" content="Erstelle kostenlos und einfach deinen modernen Lebenslauf mit CVora. Live-Vorschau und PDF-Druck direkt im Browser.">
+<style>
+:root{--navy:#17345f;--blue:#2864b5;--pale:#edf4fc;--ink:#1d2939;--muted:#667085;--line:#dce4ee;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px;color:var(--navy)}.brand span{color:var(--blue)}
+header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:var(--pale);color:var(--navy)}.danger{background:#fff0f0;color:#a52a2a}
+main{max-width:1240px;margin:26px auto;padding:0 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:0 5px 20px #17345f0a}
+h1{font-size:25px;margin:0 0 7px;color:var(--navy)}.intro{margin:0 0 22px;color:var(--muted);font-size:14px;line-height:1.5}
+.section{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.section h2{font-size:17px;color:var(--navy);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:12px}.field.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#344054}
+input,textarea{width:100%;border:1px solid #cfd8e5;border-radius:8px;padding:11px 12px;font:14px Arial,sans-serif;color:var(--ink);background:#fff}
+textarea{min-height:84px;resize:vertical;line-height:1.45}input:focus,textarea:focus{outline:2px solid #b8d2f5;border-color:var(--blue)}
+.item{border:1px solid var(--line);border-radius:10px;padding:13px;margin:12px 0;background:#fbfcfe}
+.item-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:700;font-size:14px;color:var(--navy)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 0 0}
+.preview-wrap{position:sticky;top:15px}.preview-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.preview-title h2{font-size:17px;margin:0;color:var(--navy)}
+#cv{background:white;width:100%;min-height:760px;padding:42px 38px;box-shadow:0 5px 24px #172b4d18;border:1px solid var(--line);color:#263548}
+.cv-head{border-bottom:3px solid var(--blue);padding-bottom:18px;margin-bottom:22px}
+.cv-name{font-size:30px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}.cv-job{font-size:15px;color:var(--blue);font-weight:700;margin-top:5px}
+.cv-contact{font-size:11px;color:#5d6878;margin-top:12px;line-height:1.7;overflow-wrap:anywhere}
+.cv-section{margin:20px 0}.cv-section h3{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue);border-bottom:1px solid #dce5f0;padding-bottom:7px;margin:0 0 10px}
+.cv-section p{font-size:12px;line-height:1.55;margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.cv-entry{margin:0 0 13px}.cv-entry strong{font-size:13px;color:#23344b}.cv-meta{font-size:11px;color:#667085;margin:3px 0}.cv-skills{font-size:12px;line-height:1.8}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+@media(max-width:850px){main{grid-template-columns:1fr}.preview-wrap{position:static}.preview-wrap{order:2}#cv{min-height:650px}}
+@media(max-width:520px){header{padding:14px}header p{max-width:170px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}#cv{padding:30px 24px}.cv-name{font-size:25px}}
+@page{size:A4;margin:0}
+@media print{
+ body{background:#fff}header,main>.panel,footer,.preview-title{display:none!important}
+ main{display:block;margin:0;padding:0;max-width:none}
+ .preview-wrap{position:static}
+ #cv{width:210mm;min-height:297mm;margin:0;border:0;box-shadow:none;padding:18mm 17mm;page-break-after:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">CV<span>ora</span></div><p>Dein Lebenslauf. Klar, modern und professionell.</p></div>
+ <button class="primary" onclick="window.print()">Als PDF speichern</button>
+</header>
+<main>
+ <section class="panel">
+  <h1>Deinen Lebenslauf erstellen</h1>
+  <p class="intro">Fülle die Felder aus. Rechts siehst du sofort, wie dein Lebenslauf aussieht. Wenn du fertig bist, kannst du ihn als PDF speichern.</p>
+  <div class="section" style="border-top:0;padding-top:0;margin-top:0">
+   <h2>Persönliche Angaben</h2>
+   <div class="grid">
+    <div class="field"><label for="name">Vor- und Nachname</label><input id="name" placeholder="z. B. Alex Beispiel"></div>
+    <div class="field"><label for="job">Berufsbezeichnung</label><input id="job" placeholder="z. B. Marketing Manager"></div>
+    <div class="field"><label for="email">E-Mail</label><input id="email" type="email" placeholder="name@email.de"></div>
+    <div class="field"><label for="phone">Telefon</label><input id="phone" placeholder="+49 ..."></div>
+    <div class="field full"><label for="city">Wohnort</label><input id="city" placeholder="Stadt, Land"></div>
+    <div class="field full"><label for="profile">Kurzprofil</label><textarea id="profile" placeholder="Beschreibe dich und deine beruflichen Stärken in 2–4 Sätzen."></textarea></div>
+   </div>
+  </div>
+  <div class="section">
+   <h2>Berufserfahrung</h2>
+   <div id="jobs"></div>
+   <button class="secondary" type="button" onclick="addEntry('jobs')">+ Berufserfahrung hinzufügen</button>
+  </div>
+  <div class="section">
+   <h2>Ausbildung</h2>
+   <div id="education"></div>
+   <button class="secondary" type="button" onclick="addEntry('education')">+ Ausbildung hinzufügen</button>
+  </div>
+  <div class="section">
+   <h2>Kenntnisse und Sprachen</h2>
+   <div class="field"><label for="skills">Kenntnisse (mit Komma trennen)</label><textarea id="skills" placeholder="z. B. MS Office, Projektmanagement, Teamarbeit"></textarea></div>
+   <div class="field"><label for="languages">Sprachen (mit Komma trennen)</label><input id="languages" placeholder="z. B. Deutsch (Muttersprache), Englisch (B2)"></div>
+  </div>
+  <div class="actions">
+   <button class="primary" type="button" onclick="window.print()">Lebenslauf als PDF speichern</button>
+   <button class="danger" type="button" onclick="clearForm()">Alles zurücksetzen</button>
+  </div>
+  <p class="hint">Datenschutz: Deine Eingaben werden in dieser Version nur in deinem Browser verarbeitet und nicht an CVora übertragen. Lade deinen Lebenslauf als PDF herunter, bevor du die Seite schließt oder neu lädst.</p>
+ </section>
+ <section class="preview-wrap">
+  <div class="preview-title"><h2>Live-Vorschau</h2><span style="font-size:12px;color:#667085">A4-Format</span></div>
+  <article id="cv">
+   <div class="cv-head"><div class="cv-name" id="p-name">Dein Name</div><div class="cv-job" id="p-job">Deine Berufsbezeichnung</div><div class="cv-contact" id="p-contact">E-Mail · Telefon · Wohnort</div></div>
+   <div class="cv-section" id="profile-section"><h3>Profil</h3><p id="p-profile">Hier erscheint dein Kurzprofil.</p></div>
+   <div class="cv-section" id="job-section"><h3>Berufserfahrung</h3><div id="p-jobs"><p>Noch keine Berufserfahrung eingetragen.</p></div></div>
+   <div class="cv-section" id="edu-section"><h3>Ausbildung</h3><div id="p-education"><p>Noch keine Ausbildung eingetragen.</p></div></div>
+   <div class="cv-section" id="skills-section"><h3>Kenntnisse</h3><p class="cv-skills" id="p-skills">Deine Kenntnisse erscheinen hier.</p></div>
+   <div class="cv-section" id="languages-section"><h3>Sprachen</h3><p class="cv-skills" id="p-languages">Deine Sprachen erscheinen hier.</p></div>
+  </article>
+ </section>
+</main>
+<footer>CVora · Einfach. Übersichtlich. Professionell.</footer>
+<script>
+const $=id=>document.getElementById(id);
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addEntry(type){
+ const isJob=type==='jobs', wrap=$(type), n=wrap.children.length+1, div=document.createElement('div');
+ div.className='item';
+ div.innerHTML=`<div class="item-head"><span>${isJob?'Berufserfahrung':'Ausbildung'} ${n}</span><button class="danger" type="button">Entfernen</button></div>
+ <div class="grid">
+ <div class="field full"><label>${isJob?'Position / Tätigkeit':'Abschluss / Ausbildung'}</label><input class="entry-title" placeholder="${isJob?'z. B. Verkäufer':'z. B. Ausbildung zum ...'}"></div>
+ <div class="field"><label>${isJob?'Unternehmen':'Schule / Einrichtung'}</label><input class="entry-place" placeholder="${isJob?'Firmenname':'Name der Einrichtung'}"></div>
+ <div class="field"><label>Zeitraum</label><input class="entry-date" placeholder="z. B. 2022 – 2025"></div>
+ <div class="field full"><label>${isJob?'Aufgaben und Erfolge':'Schwerpunkte / Abschluss'}</label><textarea class="entry-desc" placeholder="Beschreibe kurz die wichtigsten Aufgaben oder Inhalte."></textarea></div>
+ </div>`;
+ div.querySelector('button').addEventListener('click',()=>{div.remove();update();});
+ div.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',update));
+ wrap.appendChild(div);update();
+}
+function readEntries(type){
+ return [...$(type).querySelectorAll('.item')].map(el=>({
+ title:el.querySelector('.entry-title').value,place:el.querySelector('.entry-place').value,
+ date:el.querySelector('.entry-date').value,desc:el.querySelector('.entry-desc').value
+ })).filter(x=>x.title||x.place||x.date||x.desc);
+}
+function renderEntries(type,target,empty){
+ const entries=readEntries(type);
+ $(target).innerHTML=entries.length?entries.map(x=>`<div class="cv-entry">${x.title?`<strong>${escapeHTML(x.title)}</strong>`:''}${x.place?`<p>${escapeHTML(x.place)}</p>`:''}${x.date?`<div class="cv-meta">${escapeHTML(x.date)}</div>`:''}${x.desc?`<p>${escapeHTML(x.desc)}</p>`:''}</div>`).join(''):`<p>${empty}</p>`;
+}
+function update(){
+ const name=$('name').value.trim(),job=$('job').value.trim();
+ $('p-name').textContent=name||'Dein Name';$('p-job').textContent=job||'Deine Berufsbezeichnung';
+ const contact=[$('email').value,$('phone').value,$('city').value].filter(Boolean);
+ $('p-contact').textContent=contact.join('  ·  ')||'E-Mail · Telefon · Wohnort';
+ $('p-profile').textContent=$('profile').value||'Hier erscheint dein Kurzprofil.';
+ renderEntries('jobs','p-jobs','Noch keine Berufserfahrung eingetragen.');
+ renderEntries('education','p-education','Noch keine Ausbildung eingetragen.');
+ $('p-skills').textContent=$('skills').value||'Deine Kenntnisse erscheinen hier.';
+ $('p-languages').textContent=$('languages').value||'Deine Sprachen erscheinen hier.';
+ $('profile-section').style.display=$('profile').value?'block':'block';
+}
+document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',update));
+function clearForm(){
+ if(!confirm('Möchtest du wirklich alle Eingaben löschen?'))return;
+ document.querySelectorAll('main input,main textarea').forEach(el=>el.value='');
+ $('jobs').innerHTML='';$('education').innerHTML='';update();
+}
+addEntry('jobs');addEntry('education');update();
+</script>
+</body>
+</html>
